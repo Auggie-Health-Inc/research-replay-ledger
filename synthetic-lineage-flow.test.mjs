@@ -48,3 +48,28 @@ test('rejects changed pins, real metadata, duplicate edges and cycles',()=>{
  assert.throws(()=>lineagePlanDigest({...plan,graph:{...plan.graph,edges:[...plan.graph.edges,edge('root','a')]}}),/Duplicate/);
  assert.throws(()=>lineagePlanDigest({...plan,graph:{...plan.graph,edges:[...plan.graph.edges,edge('a','root')]}}),/chronology/);
 });
+test('a below-threshold path keeps its amount and does not pass it to its ancestor',()=>{
+ const {plan}=setup();
+ const nodes=[...plan.graph.nodes.map(n=>({...n,order:n.order+3,contribution:10000})),
+  node('tiny',2,'null-result',1),node('ancestor',1)];
+ const edges=[...plan.graph.edges,edge('root','tiny',1),edge('tiny','ancestor')];
+ const r=run({...plan,graph:{nodes,edges}});
+ assert.equal(r.state,'simulated');
+ assert.ok(r.allocation.some(x=>x.recipient==='fixture-tiny'));
+ assert.ok(!r.allocation.some(x=>x.recipient==='fixture-ancestor'));
+});
+test('conserves whole units and respects caps across 128 seeded pool and weight combinations',()=>{
+ let seed=631;
+ const rnd=n=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0)%n;
+ for(let i=0;i<128;i++){
+  const {plan}=setup();
+  plan.fixtureEpochCap=6+rnd(1000000);
+  plan.multiplier=50+rnd(1000000);
+  plan.sealedProbabilityBps=1+rnd(9500);
+  plan.graph.edges.forEach(e=>e.strengthBps=1+rnd(10000));
+  const r=run(plan);
+  assert.equal(r.state,'simulated');
+  assert.equal(r.allocation.reduce((n,a)=>n+a.units,0),r.pool);
+  assert.ok(r.allocation.every(a=>Number.isInteger(a.units)&&a.units>=0&&a.units<=Math.floor(r.pool/4)));
+ }
+});
