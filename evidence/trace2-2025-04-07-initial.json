@@ -1,0 +1,11 @@
+{
+  "schema": "research-replay-ledger/citations/1",
+  "targetDoi": "10.1016/s0140-6736(22)02600-9",
+  "window": ["2025-04-07", "2025-04-14"],
+  "checkedAt": "2026-11-27T23:51:43.000Z",
+  "parentSha256": null,
+  "claims": {"coverage": "partial", "lowerBound": 1, "total": null},
+  "references": [
+    {"doi":"10.1007/s00415-025-13084-2","published":"2025-04-09","reference":24,"source":"https://pmc.ncbi.nlm.nih.gov/articles/PMC11982149/#CR24"}
+  ]
+}

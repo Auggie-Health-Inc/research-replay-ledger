@@ -1,0 +1,14 @@
+{
+  "schema": "research-replay-ledger/manifest/1",
+  "release": "0.1.0",
+  "files": [
+    {
+      "path": "evidence/trace2-2025-04-07-initial.json",
+      "sha256": "e900ea3edeca057ed0cf50ce7b947b57a28af4d64813360cabf4e0c171b04a0f"
+    },
+    {
+      "path": "evidence/trace2-2025-04-07-expanded.json",
+      "sha256": "f280d5708c8422e7c87820c9851067325367b4ed35a6e8f3392a1111deafa0be"
+    }
+  ]
+}

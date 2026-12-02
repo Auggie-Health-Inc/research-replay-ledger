@@ -1,0 +1,41 @@
+{
+  "schema": "research-replay-ledger/citations/1",
+  "targetDoi": "10.1016/s0140-6736(22)02600-9",
+  "window": [
+    "2025-04-07",
+    "2025-04-14"
+  ],
+  "checkedAt": "2026-12-02T01:36:03.000Z",
+  "parentSha256": "e900ea3edeca057ed0cf50ce7b947b57a28af4d64813360cabf4e0c171b04a0f",
+  "claims": {
+    "coverage": "partial",
+    "lowerBound": 2,
+    "total": null
+  },
+  "references": [
+    {
+      "doi": "10.1007/s00415-025-13084-2",
+      "published": "2025-04-09",
+      "reference": 24,
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11982149/#CR24"
+    },
+    {
+      "doi": "10.1007/s00415-025-13084-2",
+      "published": "2025-04-09",
+      "reference": 24,
+      "source": "https://link.springer.com/article/10.1007/s00415-025-13084-2"
+    },
+    {
+      "doi": "10.3389/fneur.2025.1512399",
+      "published": "2025-04-11",
+      "reference": 45,
+      "source": "https://www.frontiersin.org/journals/neurology/articles/10.3389/fneur.2025.1512399/full"
+    },
+    {
+      "doi": "10.3389/fneur.2025.1563423",
+      "published": "2025-04-02",
+      "reference": 13,
+      "source": "https://www.frontiersin.org/journals/neurology/articles/10.3389/fneur.2025.1563423/full"
+    }
+  ]
+}
