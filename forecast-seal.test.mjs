@@ -68,3 +68,9 @@ test('rejects personal metadata or an implied real mode',()=>{
  assert.throws(()=>registrationDigest({...x.r,email:'someone@example.invalid'}),/synthetic/);
  assert.throws(()=>open({...x,openings:[{...x.openings[0],name:'A person'},...x.openings.slice(1)]}),/Unknown/);
 });
+test('rejects sparse outcome partitions and probability vectors before hashing',()=>{
+ const x=setup();const outcomes=['yes',,'no'];
+ assert.throws(()=>registrationDigest({...x.r,outcomes}),/registration/);
+ assert.throws(()=>sealForecast({...x.r,outcomes:['yes','unknown','no']},'fixture-0',
+  [5000,,5000],H('test')),/vector/);
+});

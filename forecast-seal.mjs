@@ -15,7 +15,7 @@ function registration(r){
  if(!keys(r,'brief,cutoff,evidencePlanSha256,likelihoodSha256,mode,outcomes,procedureSha256,registeredAt,revealCutoff,roster,version')||
     r.mode!=='synthetic-only'||r.version!==1||!text(r.brief)||
     ![r.evidencePlanSha256,r.likelihoodSha256,r.procedureSha256].every(digest)||
-    !Array.isArray(r.outcomes)||r.outcomes.length<2||r.outcomes.length>8||!r.outcomes.every(token)||
+    !Array.isArray(r.outcomes)||r.outcomes.length<2||r.outcomes.length>8||!Array.from(r.outcomes).every(token)||
     new Set(r.outcomes).size!==r.outcomes.length||
     !Array.isArray(r.roster)||r.roster.length<9||r.roster.length>50)
   throw Error('Invalid or non-synthetic registration.');
@@ -34,7 +34,7 @@ function registration(r){
 }
 function commitment(r,id,forecaster,p,salt){
  if(!roleId(forecaster)||!Array.isArray(p)||p.length!==r.outcomes.length||
-    !p.every(n=>Number.isSafeInteger(n)&&n>0&&n<10000)||p.reduce((a,b)=>a+b,0)!==10000||!digest(salt))
+    !Array.from(p).every(n=>Number.isSafeInteger(n)&&n>0&&n<10000)||p.reduce((a,b)=>a+b,0)!==10000||!digest(salt))
   throw Error('Invalid probability vector or 32-byte salt.');
  return sha([domain,'forecast',id,forecaster,p,salt]);
 }

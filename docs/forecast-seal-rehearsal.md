@@ -24,3 +24,6 @@ timing, real conflicts or real eligibility. No forecast, account, network
 call, fee, credit or signature is created. Operational cutoff enforcement
 needs a separate trusted witness or equivalent, plus a policy for early
 result leaks, within-stage withdrawals and privacy.
+
+The code pins outcome labels but cannot prove their substantive semantics
+are mutually exclusive or exhaustive; human preregistration must check that.
