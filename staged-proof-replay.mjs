@@ -34,14 +34,20 @@ function graphSnapshot(graph){
 
 export function graphDigest(graph){return graphSnapshot(graph).hash;}
 
-export function replayStagedProof(plan,graph,checks){
+export function stagedPlanDigest(plan){
  if(!keys(plan,'auditThreshold,graphDigest,informative,mode,q,realizedProbability,registeredEvidence,rulesVersion,target,tester')||
     plan.mode!=='synthetic-only'||plan.rulesVersion!==1||!ID(plan.target)||!ID(plan.tester)||
     !digest(plan.graphDigest)||!digest(plan.registeredEvidence)||
     !unit(plan.q)||!unit(plan.informative)||!unit(plan.realizedProbability)||plan.realizedProbability===0||
-    !Number.isFinite(plan.auditThreshold)||plan.auditThreshold<1||plan.auditThreshold>300||
-    !Array.isArray(checks)||checks.length>4)
+    !Number.isFinite(plan.auditThreshold)||plan.auditThreshold<1||plan.auditThreshold>300)
   throw Error('Invalid plan or non-synthetic mode.');
+ return hash(['staged-proof-plan-1',plan.auditThreshold,plan.graphDigest,plan.informative,
+  plan.mode,plan.q,plan.realizedProbability,plan.registeredEvidence,plan.rulesVersion,plan.target,plan.tester]);
+}
+
+export function replayStagedProof(plan,graph,checks,expectedPlanDigest){
+ const planDigest=stagedPlanDigest(plan);
+ if(planDigest!==expectedPlanDigest||!Array.isArray(checks)||checks.length>4)throw Error('Frozen plan or checks mismatch.');
  const snap=graphSnapshot(graph);
  if(snap.hash!==plan.graphDigest||!snap.nodes.has(plan.target))throw Error('Frozen graph mismatch.');
  const raw=snap.edges.filter(e=>e[1]===plan.target).reduce((s,[from,,strength])=>{
@@ -69,7 +75,7 @@ export function replayStagedProof(plan,graph,checks){
  const validReplication=final==='holds'||final==='fails';
  replicator=validReplication?provisional*0.25:0;
  const cancelled=final==='fails'?testerShare*(1-releaseFraction):0;
- return {mode:'synthetic-only',S,W,provisional,auditRequired,auditObserved:audit,rerunObserved:rerun,
+ return {mode:'synthetic-only',planDigest,S,W,provisional,auditRequired,auditObserved:audit,rerunObserved:rerun,
   secondObserved:second,replication:final,testerFixtureUnits:tester,
   replicatorFixtureUnits:replicator,cancelledFixtureUnits:cancelled,
   heldFixtureUnits:Math.max(0,provisional-tester-replicator-cancelled),

@@ -1,7 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {graphDigest,replayStagedProof as replay} from './staged-proof-replay.mjs';
+import {graphDigest,replayStagedProof as check,stagedPlanDigest} from './staged-proof-replay.mjs';
+const replay=(p,g,c)=>check(p,g,c,stagedPlanDigest(p));
 const H=x=>createHash('sha256').update(x).digest('hex');
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-10,[a,b].join(' != '));
 function setup(){
@@ -58,4 +59,11 @@ test('with zero quality or informativeness there are no simulated units; probabi
  }
  close(replay({...plan,realizedProbability:.00001},graph,[]).S,-Math.log2(.001));
  assert.throws(()=>replay({...plan,realizedProbability:null},graph,[]),/Invalid/);
+});
+
+test('changing the predeclared policy does not match a previously pinned plan',()=>{
+ const {graph,plan,stages}=setup(),pin=stagedPlanDigest(plan);
+ for(const change of [{auditThreshold:99},{q:1},{informative:.7},{registeredEvidence:H('revised')}])
+  assert.throws(()=>check({...plan,...change},graph,stages,pin),/Frozen plan/);
+ assert.equal(check(plan,graph,stages,pin).planDigest,pin);
 });

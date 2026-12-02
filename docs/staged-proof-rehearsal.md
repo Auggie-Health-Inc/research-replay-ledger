@@ -18,3 +18,8 @@ earlier-null-result case establish inputs for a later backflow rehearsal,
 not the §11 breakthrough trigger, actual redistribution, cap handling or
 vesting. No timestamps, real eligibility, balances, stakes, payments or
 credit are established by these checks.
+
+The replay checks a caller-supplied plan digest separately from the graph
+digest. The caller must obtain the expected digest from the previously
+recorded plan. Recomputing a pin after editing is not evidence of the
+original plan or of when it was fixed.
