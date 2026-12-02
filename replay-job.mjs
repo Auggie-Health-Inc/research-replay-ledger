@@ -35,13 +35,13 @@ export function makeReceipt(read=readBounded){
  const result=replay(path=>path==='manifest.json'?manifest:read(path));
  const entries=result.receipts.map(({lowerBound,total,sha256:inputSha256})=>({inputSha256,lowerBound,total}));
  return {schema:'research-replay-ledger/compute-receipt/1',jobId:job.id,inputManifestSha256:pin,
-  computation:'same-input',outcome:'matches-pinned-claims',authorship:'unattested',entries};
+  computation:'same-input',outcome:'computed-pinned-input',authorship:'unattested',entries};
 }
 
 export function comparison(expected,observed) {
  const valid=e=>keys(e,'authorship,computation,entries,inputManifestSha256,jobId,outcome,schema')&&
    e.authorship==='unattested'&&e.computation==='same-input'&&Array.isArray(e.entries)&&e.entries.length===2&&
-   e.inputManifestSha256===pin&&e.jobId==='trace2-confirm-v1'&&e.outcome==='matches-pinned-claims'&&
+   e.inputManifestSha256===pin&&e.jobId==='trace2-confirm-v1'&&e.outcome==='computed-pinned-input'&&
    e.schema==='research-replay-ledger/compute-receipt/1'&&e.entries.every(row=>
      keys(row,'inputSha256,lowerBound,total')&&typeof row.inputSha256==='string'&&hex.test(row.inputSha256)&&
      Number.isSafeInteger(row.lowerBound)&&row.lowerBound>=0&&row.lowerBound<=25&&row.total===null);
