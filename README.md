@@ -75,3 +75,14 @@ nonidentifying deviations. Keep that statement separate from the receipt;
 do not add personal information or claim cryptographic or source
 independence from a matching file. The prototype has no submission
 service or credentials.
+
+## Correction rehearsal (not a review service)
+
+`node --test correction-rehearsal.test.mjs` tests a synthetic overcount on
+one pinned snapshot. The original claim remains visible after the linked
+dispute and same-input replacement. A second, real evidence snapshot has a
+different input checksum: its valid count of two is a coverage expansion and
+cannot adjudicate the earlier overcount. Role labels are fabricated for the
+rehearsal. The digest links preserve sequence inside a supplied transcript;
+they are not timestamps, identities, signatures or external evidence of an
+append-only log. None of these files can authorize a payout or attest a reviewer.
