@@ -58,3 +58,20 @@ Two matching exports show that the pinned calculation was reproducible.
 They do not prove different people generated them, that a source is independent,
 or that the total number of citations is known. An outside replay has not been
 attested. There is no background worker, public submission, ranking or payout.
+
+To reconcile a received receipt locally, check out the same runner commit
+and run:
+
+```sh
+node compare-receipt.mjs received-replay.json
+```
+
+The comparison recomputes its expectation from the pinned inputs, then
+prints the received file's digest and a status: `same-result`,
+`result-difference`, or `not-comparable`. Keep a difference for review.
+An optional operator can separately document the runner commit, job ID,
+received receipt digest, whether they operated independently, and relevant
+nonidentifying deviations. Keep that statement separate from the receipt;
+do not add personal information or claim cryptographic or source
+independence from a matching file. The prototype has no submission
+service or credentials.

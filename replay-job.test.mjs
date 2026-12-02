@@ -52,3 +52,26 @@ test('oversized input emits no receipt and no local details',()=>{
   assert.equal(r.stderr,'Replay refused: input failed verification.\n');
  }finally{rmSync(dir,{recursive:true,force:true})}
 });
+
+test('comparison CLI binds received bytes and never claims a separately identified operator',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'receipt compare '));
+ try{
+  const output=join(dir,'receipt.json'),path=fileURLToPath(file('compare-receipt.mjs'));
+  const run=()=>spawnSync(process.execPath,[path,output],{encoding:'utf8',timeout:5500});
+  const receipt=makeReceipt();writeFileSync(output,JSON.stringify(receipt));
+  const ok=run();assert.equal(ok.status,0,ok.stderr);
+  const record=JSON.parse(ok.stdout);
+  assert.equal(record.comparison,'same-result');
+  assert.match(record.receivedReceiptSha256,/^[a-f0-9]{64}$/);
+  assert.equal(record.operatorIndependenceVerified,false);
+  receipt.entries[1].lowerBound--;
+  writeFileSync(output,JSON.stringify(receipt));
+  const diff=run();assert.equal(diff.status,3);
+  assert.equal(JSON.parse(diff.stdout).comparison,'result-difference');
+  receipt.email='unwanted@example.invalid';
+  writeFileSync(output,JSON.stringify(receipt));
+  const privateField=run();assert.equal(privateField.status,3);
+  assert.equal(JSON.parse(privateField.stdout).comparison,'not-comparable');
+  assert.ok(!privateField.stdout.includes('example.invalid'));
+ }finally{rmSync(dir,{recursive:true,force:true})}
+});
