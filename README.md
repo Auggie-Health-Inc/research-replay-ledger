@@ -38,3 +38,40 @@ running the supplied code. No publisher full text or private data is copied.
   run on the same data does not count as a new independent scientific source.
 - No live mining, credits, author identities, email, private drafts, or market
   outcomes are included. Public submission and peer review are later work.
+
+## Contributor replay prototype
+
+The opt-in prototype reruns one pinned job on the v0.1.0 inputs:
+
+```sh
+node replay-job.mjs > my-replay.json
+node --test verify.test.mjs replay-job.test.mjs
+```
+
+The runner uses fixed inputs, up to 32 KiB per file, and a worker with a
+three-second limit and a 32 MiB old-generation JavaScript heap setting.
+This is not a sandbox for third-party code. It makes no network requests
+and produces a deterministic, unattributed receipt without a time, machine
+details, account, or reward. The filename above is local and not uploaded.
+
+Two matching exports show that the pinned calculation was reproducible.
+They do not prove different people generated them, that a source is independent,
+or that the total number of citations is known. An outside replay has not been
+attested. There is no background worker, public submission, ranking or payout.
+
+To reconcile a received receipt locally, check out the same runner commit
+and run:
+
+```sh
+node compare-receipt.mjs received-replay.json
+```
+
+The comparison recomputes its expectation from the pinned inputs, then
+prints the received file's digest and a status: `same-result`,
+`result-difference`, or `not-comparable`. Keep a difference for review.
+An optional operator can separately document the runner commit, job ID,
+received receipt digest, whether they operated independently, and relevant
+nonidentifying deviations. Keep that statement separate from the receipt;
+do not add personal information or claim cryptographic or source
+independence from a matching file. The prototype has no submission
+service or credentials.

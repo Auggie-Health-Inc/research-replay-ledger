@@ -1,0 +1,7 @@
+{
+  "schema": "research-replay-ledger/replay-job/1",
+  "id": "trace2-confirm-v1",
+  "kind": "confirm-pinned",
+  "inputRelease": "0.1.0",
+  "manifestSha256": "82da871baf6bd89c68d41e2216b419791e6ad871b804f5d1c4953204c4459dc4"
+}
