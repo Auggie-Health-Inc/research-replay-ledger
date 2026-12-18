@@ -38,3 +38,8 @@ running the supplied code. No publisher full text or private data is copied.
   run on the same data does not count as a new independent scientific source.
 - No live mining, credits, author identities, email, private drafts, or market
   outcomes are included. Public submission and peer review are later work.
+
+## Open study logs
+
+- [VMAT2 conjecture study](docs/studies/vmat2.md): opening research record and
+  source inventory; not a verified replay or finding.
