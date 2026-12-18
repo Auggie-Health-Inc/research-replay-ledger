@@ -43,3 +43,5 @@ running the supplied code. No publisher full text or private data is copied.
 
 - [VMAT2 conjecture study](docs/studies/vmat2.md): opening research record and
   source inventory; not a verified replay or finding.
+- [NIH SPARK PubMed/PMC Task 1](docs/studies/nih-spark-pubmed-task1.md):
+  public source and replay-readiness log; no submission or benchmark claim.
